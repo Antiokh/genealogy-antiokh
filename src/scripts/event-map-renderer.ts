@@ -1,23 +1,17 @@
 // @ts-nocheck
 import maplibregl from 'maplibre-gl';
 import { createMapPopupContent, createPhotoMarkerElement, groupMapRecords, mountMapLayerSwitch } from './map-popup';
+import { MapOverviewControl } from './map-controls';
+import { mapEventsInYears, mapPhotosInYears, mountMapYearRange } from './map-year-range';
 
 const root = document.querySelector('[data-map-shell]');
 const canvas = document.querySelector('[data-map-canvas]');
 const rangeControl = document.querySelector('[data-range-control]');
-const rangeTrack = document.querySelector('[data-range-track]');
-const rangeFrom = document.querySelector('[data-range-from]');
-const rangeTo = document.querySelector('[data-range-to]');
-const rangeLabel = document.querySelector('[data-range-label]');
 const status = document.querySelector('[data-map-status]');
 
 if (!(root instanceof HTMLElement)
   || !(canvas instanceof HTMLElement)
   || !(rangeControl instanceof HTMLElement)
-  || !(rangeTrack instanceof HTMLElement)
-  || !(rangeFrom instanceof HTMLInputElement)
-  || !(rangeTo instanceof HTMLInputElement)
-  || !(rangeLabel instanceof HTMLOutputElement)
   || !(status instanceof HTMLElement)) {
   throw new Error('Event map renderer is missing required DOM nodes.');
 }
@@ -29,50 +23,6 @@ const mapStyleUrls = {
 
 function currentTheme() {
   return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-}
-
-function overlaps(feature, from, to) {
-  const start = feature.properties.startYear;
-  const end = feature.properties.endYear ?? start;
-  return Number.isFinite(start) && Number.isFinite(end) && Number(start) <= to && Number(end) >= from;
-}
-
-function overviewIcon() {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.classList.add('rslive-map-overview-icon');
-  for (const [cx, cy, radius] of [[7, 8, 2.2], [16.5, 7, 1.8], [13, 16, 2.4]]) {
-    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    circle.setAttribute('cx', String(cx));
-    circle.setAttribute('cy', String(cy));
-    circle.setAttribute('r', String(radius));
-    svg.append(circle);
-  }
-  return svg;
-}
-
-class HomeControl {
-  constructor(onOverview) {
-    this.onOverview = onOverview;
-  }
-  onAdd() {
-    this.container = document.createElement('div');
-    this.container.className = 'maplibregl-ctrl maplibregl-ctrl-group';
-    this.button = document.createElement('button');
-    this.button.type = 'button';
-    this.button.className = 'rslive-map-home';
-    this.button.title = 'Показать все события';
-    this.button.setAttribute('aria-label', 'Показать все события');
-    this.button.append(overviewIcon());
-    this.button.addEventListener('click', this.onOverview);
-    this.container.append(this.button);
-    return this.container;
-  }
-  onRemove() {
-    this.button?.removeEventListener('click', this.onOverview);
-    this.container?.remove();
-  }
 }
 
 function collapseAttribution() {
@@ -102,40 +52,15 @@ const photoDataset = await photoResponse.json();
 const peopleByRef = new Map((peopleDataset.people ?? []).map((person) => [person.ref, person]));
 const allFeatures = dataset.features ?? [];
 const allPhotos = photoDataset.photos ?? [];
-const datedFeatures = allFeatures.filter((feature) => Number.isFinite(feature.properties?.startYear));
-const years = [
-  ...datedFeatures.flatMap((feature) => [
-    Number(feature.properties.startYear),
-    Number(feature.properties.endYear ?? feature.properties.startYear),
-  ]),
-  ...allPhotos.map((photo) => photo.year),
-].filter(Number.isFinite);
-
 if (!allFeatures.length && !allPhotos.length) {
   status.hidden = false;
   status.textContent = 'Нет географически привязанных событий или фотографий.';
   throw new Error('Event map has no georeferenced records.');
 }
 
-const hasDatedRange = years.length > 0;
-const datasetMin = hasDatedRange ? Math.min(...years) : 0;
-const datasetMax = hasDatedRange ? Math.max(...years) : 0;
-let selectedFrom = datasetMin;
-let selectedTo = datasetMax;
 let layerMode = 'all';
 let theme = currentTheme();
 const markers = [];
-
-if (hasDatedRange) {
-  for (const input of [rangeFrom, rangeTo]) {
-    input.min = String(datasetMin);
-    input.max = String(datasetMax);
-    input.step = '1';
-  }
-  rangeFrom.value = String(datasetMin);
-  rangeTo.value = String(datasetMax);
-}
-rangeControl.hidden = !hasDatedRange;
 
 const map = new maplibregl.Map({
   container: canvas,
@@ -146,24 +71,14 @@ const map = new maplibregl.Map({
   renderWorldCopies: false,
 });
 
-function isFullRange() {
-  return !hasDatedRange || (selectedFrom === datasetMin && selectedTo === datasetMax);
-}
+const yearRange = mountMapYearRange(rangeControl, allFeatures, allPhotos, () => renderMarkers());
 
 function filteredFeatures() {
-  return allFeatures.filter((feature) => (
-    Number.isFinite(feature.properties?.startYear)
-      ? overlaps(feature, selectedFrom, selectedTo)
-      : isFullRange()
-  ));
+  return mapEventsInYears(allFeatures, yearRange.selected());
 }
 
 function filteredPhotos() {
-  return allPhotos.filter((photo) => (
-    Number.isFinite(photo.year)
-      ? photo.year >= selectedFrom && photo.year <= selectedTo
-      : isFullRange()
-  ));
+  return mapPhotosInYears(allPhotos, yearRange.selected());
 }
 
 function placeGroups() {
@@ -219,7 +134,7 @@ mountMapLayerSwitch(root, allFeatures.length > 0, allPhotos.length > 0, (next) =
 });
 
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-map.addControl(new HomeControl(() => fitOverview(true)), 'top-right');
+map.addControl(new MapOverviewControl(() => fitOverview(true), 'Показать все объекты'), 'top-right');
 map.addControl(new maplibregl.FullscreenControl({ container: root }), 'top-right');
 map.addControl(new maplibregl.GeolocateControl({
   positionOptions: { enableHighAccuracy: true },
@@ -228,34 +143,8 @@ map.addControl(new maplibregl.GeolocateControl({
 map.addControl(new maplibregl.ScaleControl({ maxWidth: 90, unit: 'metric' }), 'bottom-left');
 map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
 
-function updateRange() {
-  if (!hasDatedRange) {
-    renderMarkers();
-    return;
-  }
-  let from = Number(rangeFrom.value);
-  let to = Number(rangeTo.value);
-  if (from > to) {
-    if (document.activeElement === rangeFrom) to = from;
-    else from = to;
-    rangeFrom.value = String(from);
-    rangeTo.value = String(to);
-  }
-  selectedFrom = from;
-  selectedTo = to;
-  rangeLabel.value = `Временной интервал: ${from === to ? from : `${from}–${to}`}`;
-
-  const span = Math.max(1, datasetMax - datasetMin);
-  rangeTrack.style.setProperty('--range-from', `${((from - datasetMin) / span) * 100}%`);
-  rangeTrack.style.setProperty('--range-to', `${((to - datasetMin) / span) * 100}%`);
-  renderMarkers();
-}
-
-rangeFrom.addEventListener('input', updateRange);
-rangeTo.addEventListener('input', updateRange);
-
 map.on('load', () => {
-  updateRange();
+  renderMarkers();
   collapseAttribution();
   fitOverview(false);
 });
