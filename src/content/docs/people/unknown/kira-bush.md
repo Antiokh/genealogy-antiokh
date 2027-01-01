@@ -37,9 +37,12 @@ buried:
 partners: []
 occupation: []
 residence: []
-sources: []
+sources:
+  - "myheritage-busch-correspondence-2022.md"
 external:
   myheritage:
     snapshot: "2026-09-10"
     xref: "I500023"
 ---
+
+Кира Буш была хранительницей семейной памяти: передавала сведения о родственниках и помогала восстановить историю семьи.
