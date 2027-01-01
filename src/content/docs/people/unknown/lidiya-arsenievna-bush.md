@@ -9,14 +9,13 @@ name:
   first: "Лидия"
   middle: "Арсеньевна"
   last: "Буш"
-  birth_last: "Буш"
   aliases: []
 families:
   - key: bush
     label: "Буши"
     locale: ru
     roles:
-      - birth
+      - marriage
     localized:
       de: "Busch"
 sex: F
