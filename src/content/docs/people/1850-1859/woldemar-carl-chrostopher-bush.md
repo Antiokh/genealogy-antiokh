@@ -2,13 +2,16 @@
 title: "Woldemar Carl Chrostopher Bush"
 description: "Woldemar Carl Chrostopher Bush, 1855–1904"
 entity: person
-importManaged: true
+importManaged: false
 name:
   locale: und-Latn
   full: "Woldemar Carl Chrostopher Bush"
   display: "Woldemar Carl Chrostopher Bush"
   birth_last: "Bush"
-  aliases: []
+  localized:
+    ru:
+      display: "Владимир Юльевич Буш"
+  aliases: ["Владимир Юльевич Буш"]
 families:
   - key: "bush"
     label: "Буши"
@@ -39,11 +42,19 @@ partners:
   - person: "1860-1869/elizaveta-olga-busch.md"
     married:
       date: "1885-03-25"
-occupation: []
+occupation:
+  - "предприниматель"
+  - "владелец табачной фабрики"
 residence: []
-sources: []
+sources:
+  - "ligovka-busch-family.md"
+  - "vsevolozhsk-medicine-busch.md"
 external:
   myheritage:
     snapshot: "2026-09-10"
     xref: "I500020"
 ---
+
+Владимир Юльевич Буш — один из семи сыновей петербургского купца Юлия Адольфовича Буша, отец литературоведа Владимира Владимировича Буша. В 1882 году стал единственным владельцем [домовладения на Лиговском проспекте, 29](/places/busch-tobacco-factory/), где разместил табачное производство. В 1880-х годах перестроил жилую часть комплекса.
+
+Дата смерти в семейном дереве — 1904 год; в книге «Такая удивительная Лиговка» назван 1896 год. В 1901 году домовладения перешли Александру Юльевичу; в ноябре 1917 года он продал их, обременённые долгами кредитному обществу.
