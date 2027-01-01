@@ -2,14 +2,17 @@
 title: "Елизавета-Ольга Busch"
 description: "Елизавета-Ольга Busch, 1860–1933"
 entity: person
-importManaged: true
+importManaged: false
 name:
   locale: ru
   full: "Елизавета-Ольга Bartmer"
   display: "Елизавета-Ольга Busch"
   birth_last: "Bartmer"
   married_last: "Busch"
-  aliases: []
+  localized:
+    de:
+      display: "Elisabeth Olga Bartmer"
+  aliases: ["Елизавета Ольга Бартмер", "Елизавета Ольга Буш"]
 families:
   - key: "bartmer"
     label: "Бартмеры"
@@ -43,7 +46,7 @@ mother: "1820-1829/yoganna-zhozefina-bartmer.md"
 born:
   known: true
   date: 1860
-  place: null
+  place: "saint-petersburg.md"
 died:
   known: true
   date: 1933
@@ -58,9 +61,17 @@ partners:
       date: "1885-03-25"
 occupation: []
 residence: []
-sources: []
+sources:
+  - "amburger-elisabeth-bartmer.md"
+  - "amburger-woldemar-karl-christoph-busch.md"
 external:
   myheritage:
     snapshot: "2026-09-10"
     xref: "I500021"
 ---
+
+Елизавета Ольга Бартмер родилась в 1860 году в Санкт-Петербурге, в семье Александра Эдуарда Бартмера и Иоганны Жозефины. Елизавета Бартмер, дочь Александра Эдуарда, училась в Анненшуле до 1878 года и принадлежала к лютеранскому вероисповеданию.
+
+В марте 1885 года вышла замуж за купца Вальдемара Карла Кристофа Буша. Объявление о предстоящем браке было опубликовано в немецкой лютеранской газете St. Petersburger evangelisches Sonntagsblatt. Среди их детей — литературовед Владимир Владимирович Буш. Умерла в 1933 году.
+
+[Объявление о браке: указатель Амбургера](/sources/amburger-woldemar-karl-christoph-busch/)
