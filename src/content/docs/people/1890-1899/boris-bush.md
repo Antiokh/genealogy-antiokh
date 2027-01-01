@@ -25,7 +25,11 @@ father: "1850-1859/woldemar-carl-chrostopher-bush.md"
 mother: "1860-1869/elizaveta-olga-busch.md"
 born:
   known: true
-  date: 1898
+  date:
+    year: 1898
+    month: 10
+    day: 26
+    text: "26 октября 1898 (по метрической записи)"
   place: "saint-petersburg.md"
 died:
   known: true
@@ -39,6 +43,7 @@ partners: []
 occupation: []
 residence: []
 sources:
+  - "st-anna-1898-birth-boris.md"
   - "myheritage-busch-correspondence-2022.md"
 external:
   myheritage:

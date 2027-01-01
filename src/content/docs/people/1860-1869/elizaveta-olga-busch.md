@@ -62,6 +62,9 @@ partners:
 occupation: []
 residence: []
 sources:
+  - "st-anna-1885-marriage-woldemar-elisabeth.md"
+  - "st-anna-1888-birth-vladimir.md"
+  - "st-anna-1898-birth-boris.md"
   - "amburger-elisabeth-bartmer.md"
   - "amburger-woldemar-karl-christoph-busch.md"
   - "myheritage-busch-correspondence-2022.md"

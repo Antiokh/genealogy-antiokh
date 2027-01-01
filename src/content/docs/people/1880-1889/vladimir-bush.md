@@ -169,6 +169,7 @@ archives:
     units: 292
     dates: "1896–1934"
 sources:
+  - "st-anna-1888-birth-vladimir.md"
   - "myheritage-busch-correspondence-2022.md"
   - "wikipedia-vladimir-bush.md"
   - "rnb-vladimir-bush-archive.md"
