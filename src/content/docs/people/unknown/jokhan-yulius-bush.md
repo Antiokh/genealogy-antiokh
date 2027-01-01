@@ -31,12 +31,13 @@ families:
     localized:
       "und-Latn": "Busch"
 sex: M
-father: null
-mother: null
+father: "unknown/gottfried-adolf-busch.md"
+mother: "unknown/florentine-gottlieb-priewert.md"
 born:
   known: true
   date: "1823-05-27"
-  place: null
+  place: "ventspils.md"
+  placeLabel: "Виндава"
 died:
   known: true
   date: "1896-02-26"
@@ -48,6 +49,8 @@ buried:
   place: null
 partners:
   - person: "unknown/molli-sharlotte-lange.md"
+    married:
+      date: "1854-12-12"
 occupation:
   - "купец 2-й гильдии"
   - "владелец алебастрового завода и бань"
@@ -55,6 +58,9 @@ residence: []
 sources:
   - "amburger-johann-julius-adolf-busch.md"
   - "ligovka-busch-family.md"
+  - "vsevolozhsk-medicine-busch.md"
+  - "dacha-busch-heritage.md"
+  - "manifest-honorary-citizenship-1832.md"
 external:
   myheritage:
     snapshot: "2026-09-10"
@@ -64,6 +70,14 @@ external:
     index: "1400"
 ---
 
-## Биография
+Иоганн Юлиус Адольф Буш (Юлий Адольфович, также Юлиус-Адольф Иванович) родился в Виндаве, ныне Вентспилс, в семье балтийских немцев-лютеран. В немецкой биографической базе указано 27 мая 1823 года; в другом источнике — 1824 год. 12 декабря 1854 года женился на Молли Шарлотте Ланге.
 
-В MyHeritage он записан как `Jохан Юлиус Буш` и связан с Woldemar. Идентификация с Johann Julius Adolf Busch / Юлием Адольфовичем Бушем подтверждается двумя независимыми источниками: Erik-Amburger-Datenbank фиксирует Johann Julius Adolf Busch (1823–1896), а история дома на Лиговке называет Юлия Адольфовича Буша и перечисляет его сыновей, в том числе Владимира Юльевича. В базе Amburger отдельно присутствует Woldemar / Vladimir Jul., купец 1855 года рождения, что согласуется с данными о Владимире Юльевиче.
+Петербургский купец второй гильдии, владелец алебастрового и мелового производства и бань на Обводном канале. В начале 1860-х годов приобрёл [домовладение на Лиговском канале](/places/busch-tobacco-factory/), ставшее семейным имуществом. В 1877 году участвовал в учреждении дачного общества в Шувалове. Сохранилась [дача Буша](/places/busch-dacha-shuvalovo/) на Первомайской улице, датируемая 1870–1899 годами.
+
+В семье было семь сыновей: Александр, Адольф (Адолий), Владимир, Карл, Роман, Фердинанд и Юлий. Они унаследовали семейную недвижимость и принадлежали к сословию почётных граждан. Буш умер 26 февраля 1896 года в Санкт-Петербурге.
+
+## Источники
+
+- [База Эрика Амбургера](/sources/amburger-johann-julius-adolf-busch/)
+- [История Лиговки](/sources/ligovka-busch-family/)
+- [Очерки всеволожской медицины](/sources/vsevolozhsk-medicine-busch/)
