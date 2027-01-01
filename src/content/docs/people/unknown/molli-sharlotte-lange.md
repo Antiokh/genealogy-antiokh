@@ -11,7 +11,7 @@ name:
   localized:
     de:
       display: "Charl. Molly Lange"
-  aliases: ["Шарлотта Молли Ланге"]
+  aliases: ["Шарлотта Молли Ланге", "Молли Христофоровна Ланге"]
 families:
   - key: "bush"
     label: "Буши"
