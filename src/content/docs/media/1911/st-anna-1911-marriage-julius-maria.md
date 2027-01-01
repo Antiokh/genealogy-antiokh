@@ -7,6 +7,8 @@ alt: "Брак Юлия Адольфа Буша и Марии Вильгельм
 caption: "Анненкирхе, Санкт-Петербург, 1911; Список браков, отсылка к № 35, PDF 38/128, 1911 St.Anna.pdf"
 date: 1911
 place: "saint-petersburg.md"
+eventRefs:
+  - "1911/st-anna-julius-maria-marriage.md"
 source: "st-anna-1911-marriage-julius-maria.md"
 credit: "Семейный архив, переписка 2022 года; фрагмент цифрового архивного изображения"
 ---

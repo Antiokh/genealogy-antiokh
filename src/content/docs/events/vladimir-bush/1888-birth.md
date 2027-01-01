@@ -7,11 +7,17 @@ date: "1888-01-16"
 importance: major
 participants:
   - "1880-1889/vladimir-bush.md"
+  - "1850-1859/woldemar-carl-chrostopher-bush.md"
+  - "1860-1869/elizaveta-olga-busch.md"
 places:
   - "saint-petersburg.md"
 sources:
+  - "st-anna-1888-birth-vladimir.md"
   - "wikipedia-vladimir-bush.md"
 provenance:
+  - source: "st-anna-1888-birth-vladimir.md"
+    locator: "№ 12, PDF 4/105, 1888 St.Anna.pdf"
+    confidence: high
   - source: "wikipedia-vladimir-bush.md"
     locator: "Вводная карточка и биография"
     confidence: high
@@ -20,3 +26,5 @@ sidebar:
 ---
 
 Владимир Владимирович Буш родился 4 (16) января 1888 года в Санкт-Петербурге в семье обрусевших немцев.
+
+В метрической записи Анненкирхе он назван Woldemar Busch, сын купца Woldemar Carl Christoph Busch и Elisabeth Olga, урождённой Bartmer. [Метрическая запись](/sources/st-anna-1888-birth-vladimir/).

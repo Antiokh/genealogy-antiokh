@@ -11,6 +11,8 @@ subjects:
   - "1850-1859/woldemar-carl-chrostopher-bush.md"
   - "1860-1869/elizaveta-olga-busch.md"
 place: "saint-petersburg.md"
+eventRefs:
+  - "vladimir-bush/1888-birth.md"
 source: "st-anna-1888-birth-vladimir.md"
 credit: "Семейный архив, переписка 2022 года; фрагмент цифрового архивного изображения"
 ---

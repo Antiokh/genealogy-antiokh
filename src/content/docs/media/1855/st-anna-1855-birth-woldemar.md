@@ -11,6 +11,8 @@ subjects:
   - "unknown/jokhan-yulius-bush.md"
   - "unknown/molli-sharlotte-lange.md"
 place: "saint-petersburg.md"
+eventRefs:
+  - "1855/st-anna-woldemar-birth.md"
 source: "st-anna-1855-birth-woldemar.md"
 credit: "Семейный архив, переписка 2022 года; фрагмент цифрового архивного изображения"
 ---

@@ -11,6 +11,8 @@ subjects:
   - "unknown/jokhan-yulius-bush.md"
   - "unknown/molli-sharlotte-lange.md"
 place: "saint-petersburg.md"
+eventRefs:
+  - "1861/st-anna-alwine-birth.md"
 source: "st-anna-1861-birth-alwine.md"
 credit: "Семейный архив, переписка 2022 года; фрагмент цифрового архивного изображения"
 originalUrl: "https://www.familysearch.org/ark:/61903/3:1:S3HY-67MS-8RP"
