@@ -273,7 +273,7 @@ external:
 
 В 2026 году развивал публичный справочник [**«Инструкция по Сербии»**](https://rslive.ru/), посвящённый практическим вопросам жизни в Сербии.
 
-В 2026 году получил [**Airtable Builder Certification**](https://verify.skilljar.com/c/huzp8pq2h9cg) в Airtable Academy и прошёл курс [**n8n Quickstart**](https://badges.n8n.io/bc8053b4-127d-49a5-90c2-045e6f06b068) в n8n Academy.
+В 2026 году получил [**Airtable Builder Certification**](https://verify.skilljar.com/c/huzp8pq2h9cg) в Airtable Academy и прошёл курсы [**n8n Quickstart**](https://badges.n8n.io/bc8053b4-127d-49a5-90c2-045e6f06b068) и [**n8n103 — In Practice: AI, Testing, and Best Practices**](https://badges.n8n.io/12e2bd5f-15c3-4aae-af4b-3a8c7951dd23) в n8n Academy.
 
 К 20 октября 2026 года в [авторском профиле Антона на «Стихи.ру»](https://stihi.ru/avtor/lzlis) было опубликовано **106 произведений**. Среди них пьеса «Сценарий масленицы» и стихотворения «В себе» (2007), «Фантом» (2008), «Идея поколения» (2019) и «Мы вечно куда-то несёмся» (2026).
 
