@@ -19,10 +19,14 @@ places:
 sources:
   - "wikipedia-vladimir-bush.md"
   - "elzon-2006-vladimir-bush.md"
+  - "sgu-vladimir-bush.md"
 provenance:
   - source: "elzon-2006-vladimir-bush.md"
     locator: "С. 287–288"
     confidence: high
+  - source: "sgu-vladimir-bush.md"
+    locator: "Биография, архивная версия 30.12.2018"
+    confidence: medium
 sidebar:
   hidden: true
 ---
