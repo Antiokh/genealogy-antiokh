@@ -12,12 +12,18 @@ places:
 sources:
   - "wikipedia-vladimir-bush.md"
   - "rnb-vladimir-bush-archive.md"
+  - "sgu-vladimir-bush.md"
 provenance:
   - source: "rnb-vladimir-bush-archive.md"
     locator: "Ф. 117. № 6"
     confidence: high
+  - source: "sgu-vladimir-bush.md"
+    locator: "Биография, архивная версия 30.12.2018"
+    confidence: medium
 sidebar:
   hidden: true
 ---
 
 25 марта 1934 года Владимир Буш был восстановлен в ВКП(б).
+
+Заседание проходило без Буша из-за болезни; повестку 18 марта получила его жена Вера Николаевна.
