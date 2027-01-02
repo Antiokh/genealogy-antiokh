@@ -11,6 +11,7 @@ places:
 sources:
   - "wikipedia-vladimir-bush.md"
   - "oksman-kle-vladimir-bush.md"
+  - "sgu-vladimir-bush.md"
 provenance:
   - source: "wikipedia-vladimir-bush.md"
     locator: "Ленинградский период"
@@ -19,6 +20,10 @@ provenance:
   - source: "oksman-kle-vladimir-bush.md"
     locator: "Т. 1, с. 792: Член Коммунистической партии с 1932 года"
     confidence: medium
+  - source: "sgu-vladimir-bush.md"
+    locator: "Биография, архивная версия 30.12.2018"
+    confidence: medium
+    note: "СГУ относит членство к периоду работы учёным секретарём (апрель 1931 — сентябрь 1932), без точного года."
 sidebar:
   hidden: true
 ---
