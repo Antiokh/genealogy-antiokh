@@ -13,11 +13,15 @@ places:
   - "saratov.md"
 sources:
   - "wikipedia-vladimir-bush.md"
+  - "sgu-vladimir-bush.md"
 provenance:
   - source: "wikipedia-vladimir-bush.md"
     locator: "Саратовский период"
     confidence: low
     note: "Раздел статьи помечен Википедией как недостаточно снабжённый ссылками."
+  - source: "sgu-vladimir-bush.md"
+    locator: "Биография, архивная версия 30.12.2018"
+    confidence: medium
 sidebar:
   hidden: true
 ---
