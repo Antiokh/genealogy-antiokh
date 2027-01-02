@@ -13,10 +13,14 @@ places:
 sources:
   - "wikipedia-vladimir-bush.md"
   - "pushkin-house-f568.md"
+  - "sgu-vladimir-bush.md"
 provenance:
   - source: "pushkin-house-f568.md"
     locator: "Ф. 568. Оп. 2. № 83. Л. 3–4"
     confidence: high
+  - source: "sgu-vladimir-bush.md"
+    locator: "Биография, архивная версия 30.12.2018"
+    confidence: medium
 sidebar:
   hidden: true
 ---
