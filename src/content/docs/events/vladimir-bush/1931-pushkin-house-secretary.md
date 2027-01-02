@@ -18,11 +18,15 @@ places:
   - "saint-petersburg.md"
 sources:
   - "wikipedia-vladimir-bush.md"
+  - "oksman-kle-vladimir-bush.md"
 provenance:
   - source: "wikipedia-vladimir-bush.md"
     locator: "Ленинградский период"
     confidence: low
     note: "Раздел статьи помечен Википедией как недостаточно снабжённый ссылками."
+  - source: "oksman-kle-vladimir-bush.md"
+    locator: "Т. 1, с. 792: Учёный секретарь Пушкинского Дома с 1931 года"
+    confidence: medium
 sidebar:
   hidden: true
 ---
