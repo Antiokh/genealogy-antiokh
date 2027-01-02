@@ -11,9 +11,13 @@ places:
   - "saint-petersburg.md"
 sources:
   - "wikipedia-vladimir-bush.md"
+  - "oksman-kle-vladimir-bush.md"
 provenance:
   - source: "wikipedia-vladimir-bush.md"
     locator: "Биография"
+    confidence: medium
+  - source: "oksman-kle-vladimir-bush.md"
+    locator: "Т. 1, с. 792: Окончание Петербургского университета (год не назван)"
     confidence: medium
 sidebar:
   hidden: true
