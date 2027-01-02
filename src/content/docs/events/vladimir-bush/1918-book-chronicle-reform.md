@@ -12,10 +12,14 @@ places:
 sources:
   - "wikipedia-vladimir-bush.md"
   - "mikheeva-2006-russian-bibliography.md"
+  - "sgu-vladimir-bush.md"
 provenance:
   - source: "mikheeva-2006-russian-bibliography.md"
     locator: "Ч. 1, с. 492"
     confidence: high
+  - source: "sgu-vladimir-bush.md"
+    locator: "Биография, архивная версия 30.12.2018"
+    confidence: medium
 sidebar:
   hidden: true
 ---
