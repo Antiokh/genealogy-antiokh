@@ -2,7 +2,7 @@
 title: "Александр-Эдуард Бартмер"
 description: "Александр-Эдуард Бартмер, 1812–1884"
 entity: person
-importManaged: true
+importManaged: false
 name:
   locale: ru
   full: "Александр-Эдуард Бартмер"
@@ -28,19 +28,22 @@ born:
   place: null
 died:
   known: true
-  date: 1884
-  place: null
+  date: "1884-06-25"
+  place: "saint-petersburg.md"
 buried:
   known: false
   date: null
   place: null
 partners:
   - person: "1820-1829/yoganna-zhozefina-bartmer.md"
-occupation: []
+occupation: ["обер-механик Николаевской железной дороги"]
 residence: []
-sources: []
+sources:
+  - "amburger-alexander-eduard-bartmer.md"
 external:
   myheritage:
     snapshot: "2026-09-10"
     xref: "I500165"
 ---
+
+Александр Эдуард Бартмер родился в 1812 году в Ревеле. Балтийский немец, лютеранин, обер-механик Николаевской железной дороги, потомственный почётный гражданин. Был женат на Иоганне Жозефине Торселль. Умер 13 (25) июня 1884 года в Петербурге.

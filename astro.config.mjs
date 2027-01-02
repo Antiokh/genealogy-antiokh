@@ -49,6 +49,7 @@ export default defineConfig({
       },
       sidebar: [
         { label: 'Главная', link: '/' },
+        { label: 'Задачи исследования', link: '/research/' },
         {
           label: 'Люди',
           items: [
