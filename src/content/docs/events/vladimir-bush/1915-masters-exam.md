@@ -12,10 +12,14 @@ places:
 sources:
   - "wikipedia-vladimir-bush.md"
   - "rnb-vladimir-bush-archive.md"
+  - "sgu-vladimir-bush.md"
 provenance:
   - source: "rnb-vladimir-bush-archive.md"
     locator: "Ф. 117. № 2"
     confidence: high
+  - source: "sgu-vladimir-bush.md"
+    locator: "Биография, архивная версия 30.12.2018"
+    confidence: medium
 sidebar:
   hidden: true
 ---
