@@ -12,9 +12,13 @@ places:
   - "tashkent.md"
 sources:
   - "wikipedia-vladimir-bush.md"
+  - "oksman-kle-vladimir-bush.md"
 provenance:
   - source: "wikipedia-vladimir-bush.md"
     locator: "Ташкентский период"
+    confidence: medium
+  - source: "oksman-kle-vladimir-bush.md"
+    locator: "Т. 1, с. 792: Профессор Ташкентского университета с 1920 года"
     confidence: medium
 sidebar:
   hidden: true
