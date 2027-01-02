@@ -32,7 +32,7 @@ families:
       "und-Latn": "Bush"
 sex: M
 photo: "https://sites-cf.mhcache.com/e/1/az1zaXRlc192MSZzPWNhZTk2OWQ0YzYyZjBiM2Q1NDM4YzJhMWU5OWJjZWVjMjZlOWE1YWM1NjEwZWY1ZmE2MjQ0MGUwOWYwYzFjOWUmZT0xNzg5Njc1MjAw/129/852/4292/500079_6730726wvaz1l6e64faf11_A.jpg"
-portrait: "1880-1889/vladimir-bush-portrait.md"
+portrait: "1880-1889/vladimir-bush-reconstructed-profile.md"
 father: "1850-1859/woldemar-carl-chrostopher-bush.md"
 mother: "1860-1869/elizaveta-olga-busch.md"
 born:
@@ -195,6 +195,7 @@ sources:
   - "oksman-kle-vladimir-bush.md"
   - "sgu-vladimir-bush.md"
   - "spbu-biografika-vladimir-bush.md"
+  - "family-archive-vladimir-bush-portraits.md"
 external:
   myheritage:
     snapshot: "2026-09-10"
@@ -317,3 +318,4 @@ external:
 - [Материал Саратовского государственного университета](/sources/sgu-vladimir-bush/)
 - [Некролог в «Советской этнографии»](/sources/bush-obituary-soviet-ethnography-1934/)
 - [Некролог в «Литературном Ленинграде»](/sources/bush-obituary-literaturny-leningrad-1934/)
+- [Семейный фотоархив: портреты Владимира Буша и цветная реконструкция](/sources/family-archive-vladimir-bush-portraits/)
