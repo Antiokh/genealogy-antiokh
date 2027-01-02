@@ -39,7 +39,7 @@ born:
   known: true
   date: "1988-12-21"
   place: "moscow-kulakov-center.md"
-  placeLabel: "Всесоюзный центр охраны здоровья матери и ребёнка, Москва"
+  placeLabel: "ВЦОЗМиР, Москва"
 died:
   known: false
   date: null
