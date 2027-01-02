@@ -4,7 +4,7 @@ entity: media
 mediaType: other
 image: "./vladimir-bush-reconstructed-frontal.webp"
 alt: "Владимир Владимирович Буш — цветная реконструкция анфас"
-caption: "Цветная реконструкция внешности Владимира Буша около сорока лет по семейным фотографиям. Цвета и некоторые детали смоделированы; это не историческая фотография."
+caption: "Реконструкция"
 subjects:
   - person: "1880-1889/vladimir-bush.md"
 source: "family-archive-vladimir-bush-portraits.md"

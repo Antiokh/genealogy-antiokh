@@ -25,6 +25,7 @@ families:
       "und-Latn": "Bush"
 sex: M
 photo: "https://sites-cf.mhcache.com/e/1/az1zaXRlc192MSZzPWI4ZjZjNjBlMTZkNzQ2Y2U3M2ZhOWM3YmVlODAyZTY5YmNmZWM3NTYwYWM5Mzg3Yjc4NDRlNWFkMDY1MDMxODAmZT0xNzg5Njc1MjAw/129/852/4292/500014_73533341601f14e70jdc5b_A.jpg"
+portrait: "1910-1919/vadim-bush-reconstructed-frontal.md"
 father: "1880-1889/vladimir-bush.md"
 mother: "1880-1889/vera-bush.md"
 born:
@@ -46,6 +47,7 @@ partners:
 occupation: []
 residence: []
 sources:
+  - "family-archive-vadim-bush-portrait.md"
   - "komi-memory-vadim-bush.md"
   - "permgaspi-repression-abbreviations.md"
   - "myheritage-extended-export-2026-10-11.md"
