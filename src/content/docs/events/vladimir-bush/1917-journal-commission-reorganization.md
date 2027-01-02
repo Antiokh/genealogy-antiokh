@@ -13,10 +13,15 @@ places:
   - "saint-petersburg.md"
 sources:
   - "wikipedia-vladimir-bush.md"
+  - "sgu-vladimir-bush.md"
 provenance:
   - source: "wikipedia-vladimir-bush.md"
     locator: "Биография"
     confidence: medium
+  - source: "sgu-vladimir-bush.md"
+    locator: "Биография, архивная версия 30.12.2018"
+    confidence: medium
+    note: "СГУ подтверждает вступление в комиссию при Русском библиологическом обществе в мае 1917 года; деталей реорганизации не приводит."
 sidebar:
   hidden: true
 ---
