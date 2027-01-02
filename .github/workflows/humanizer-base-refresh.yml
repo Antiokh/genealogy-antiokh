@@ -46,7 +46,7 @@ jobs:
                   break;
                 } catch (error) {
                   lastError = error;
-                  if (attempt === 3 || ![429, 502, 503, 504].includes(error.status)) break;
+                  if (attempt === 3 || !(error.status === 429 || (error.status >= 500 && error.status < 600))) break;
                   await new Promise(resolve => setTimeout(resolve, attempt * 1000));
                 }
               }

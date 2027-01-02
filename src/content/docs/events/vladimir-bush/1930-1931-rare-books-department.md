@@ -16,10 +16,14 @@ places:
 sources:
   - "wikipedia-vladimir-bush.md"
   - "zyuzin-2001-library.md"
+  - "sgu-vladimir-bush.md"
 provenance:
   - source: "zyuzin-2001-library.md"
     locator: "С. 43–51"
     confidence: high
+  - source: "sgu-vladimir-bush.md"
+    locator: "Биография, архивная версия 30.12.2018"
+    confidence: medium
 sidebar:
   hidden: true
 ---

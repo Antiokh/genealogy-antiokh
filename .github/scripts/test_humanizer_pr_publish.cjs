@@ -18,7 +18,7 @@ function extract(file, name) {
   const start = lines.findIndex(line => line.includes("- name: " + name));
   const script = lines.findIndex((line, i) => i > start && line === "          script: |");
   assert.ok(start >= 0 && script > start, "Missing workflow script: " + name);
-  const end = lines.findIndex((line, i) => i > script && line.startsWith("      - name: "));
+  const end = lines.findIndex((line, i) => i > script && line.trim() && !line.startsWith("            "));
   return lines.slice(script + 1, end < 0 ? undefined : end)
     .map(line => line.startsWith("            ") ? line.slice(12) : line)
     .join("\n");
@@ -26,6 +26,11 @@ function extract(file, name) {
 
 assert.ok(workflow.includes("workflow_dispatch:"));
 assert.ok(workflow.includes("cancel-in-progress: true"));
+assert.ok(workflow.includes("needs.prepare.outputs.active == 'true'"));
+assert.ok(workflow.includes("needs.prepare.outputs.base_ref"));
+assert.ok(!/^concurrency:/m.test(workflow));
+assert.ok(workflow.includes("steps.trusted.outputs.ready != 'false'"));
+assert.ok(workflow.includes("test -f base/.github/scripts/humanizer_pr_review.py"));
 assert.ok(workflow.includes("steps.pr.outputs.base_sha"));
 assert.ok(workflow.includes("steps.pr.outputs.head_sha"));
 assert.ok(workflow.includes("steps.finalize.outcome == 'success'"));
@@ -52,13 +57,13 @@ const pr = {
 };
 
 (async () => {
-  async function resolvePr(prData, eventName = "workflow_dispatch") {
+  async function resolvePr(prData, eventName = "workflow_dispatch", expectedBaseRef = "") {
     const outputs = {};
     await resolve(
       { rest: { pulls: { get: async () => ({ data: prData }) } } },
       { eventName, repo: { owner: "Antiokh", repo: "genealogy-antiokh" } },
       { setOutput: (k, v) => { outputs[k] = v; }, info: () => {} },
-      { env: { REVIEW_PR_NUMBER: "7" } },
+      { env: { REVIEW_PR_NUMBER: "7", REVIEW_EXPECTED_BASE_REF: expectedBaseRef } },
     );
     return outputs;
   }
@@ -72,6 +77,8 @@ const pr = {
     { ...pr, user: { login: "dependabot[bot]" } },
   ]) assert.equal((await resolvePr(excluded)).active, "false");
   assert.equal((await resolvePr(pr, "pull_request")).active, "true");
+  assert.equal((await resolvePr(pr, "pull_request", "release")).active, "false");
+  assert.equal((await resolvePr(pr)).base_ref, "main");
 
   const seenDispatch = [];
   await refresh({
@@ -112,6 +119,18 @@ const pr = {
   assert.deepEqual(attempted, ["10", "11"]);
   assert.ok(messages.some(x => x.includes("10")));
 
+  let transientAttempts = 0;
+  await refresh({
+    paginate: async () => [{ number: 7, ...pr }],
+    rest: { pulls: { list: async () => {} }, actions: {
+      createWorkflowDispatch: async () => {
+        if (++transientAttempts === 1) { const e = new Error("Temporary error"); e.status = 500; throw e; }
+      },
+    } },
+  }, { repo: { owner: "Antiokh", repo: "genealogy-antiokh" } },
+  { info: () => {}, warning: assert.fail, setFailed: assert.fail });
+  assert.equal(transientAttempts, 2);
+
   // If the initial API lookup fails, invalidate a bot-owned summary only,
   // using the GitHub pull_request event identity (no unconfirmed SHA).
   const failureWrites = [];
@@ -128,10 +147,21 @@ const pr = {
   };
   await lookupFailure(failureGithub,
     { repo: { owner: "Antiokh", repo: "genealogy-antiokh" },
-      payload: { pull_request: { number: 7 } } },
+      eventName: "pull_request", payload: { pull_request: { number: 7, ...pr } } },
     { info: () => {} });
   assert.equal(failureWrites[0].kind, "update");
   assert.ok(failureWrites[0].args.body.includes("Прежний отчёт не подтверждает"));
+  const dispatchContext = { repo: { owner: "Antiokh", repo: "genealogy-antiokh" },
+    eventName: "workflow_dispatch", payload: { inputs: { pr_number: "7" } } };
+  for (const current of [pr, { ...pr, state: "closed" }, { ...pr, base: { ...pr.base, ref: "release" } }, { ...pr, user: { login: "dependabot[bot]" } }, { ...pr, head: { ...pr.head, repo: { full_name: "other/fork" } } }]) {
+    failureWrites.length = 0;
+    const github = { ...failureGithub, rest: { ...failureGithub.rest, pulls: { get: async () => ({ data: current }) } } };
+    await lookupFailure(github, dispatchContext, { info: () => {} });
+    assert.equal(failureWrites.length, current === pr ? 1 : 0);
+  }
+  failureWrites.length = 0;
+  await lookupFailure({ ...failureGithub, rest: { ...failureGithub.rest, pulls: { get: async () => { throw Object.assign(new Error("Unavailable"), { status: 404 }); } } } }, dispatchContext, { info: () => {} });
+  assert.equal(failureWrites.length, 0);
 
 
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "genealogy-humanizer-"));
@@ -145,19 +175,24 @@ const pr = {
   }]));
   const defaultNotes = JSON.parse(fs.readFileSync(inlineFile, "utf8"));
 
-  async function run({ current = pr, comments = [], oldInline = [],
+  async function run({ current = pr, comments = [], oldInline = [], pastReviews = [],
                        patch = "@@ -1 +1,2 @@\n context\n+новая строка",
-                       changedAfter = null, notes = defaultNotes } = {}) {
+                       changedAfter = null, changeOnRead = 2, notes = defaultNotes } = {}) {
     fs.writeFileSync(inlineFile, JSON.stringify(notes));
     const writes = [];
     let reads = 0;
     const github = {
       rest: {
         pulls: {
-          get: async () => ({ data: changedAfter && reads++ >= 1 ? changedAfter : current }),
+          get: async () => ({ data: ++reads >= changeOnRead && changedAfter ? changedAfter : current }),
           listFiles: async () => {},
           listReviewComments: async () => {},
-          createReview: async args => writes.push({ kind: "review", args }),
+          listReviews: async () => {},
+          createReview: async args => {
+            assert.equal(args.event, "COMMENT");
+            assert.ok(typeof args.body === "string" && args.body.length > 0, "COMMENT requires review body");
+            writes.push({ kind: "review", args });
+          },
         },
         issues: {
           listComments: async () => {},
@@ -168,6 +203,7 @@ const pr = {
       paginate: async fn => {
         if (fn === github.rest.issues.listComments) return comments;
         if (fn === github.rest.pulls.listReviewComments) return oldInline;
+        if (fn === github.rest.pulls.listReviews) return pastReviews;
         if (fn === github.rest.pulls.listFiles) return [{
           filename: "src/content/docs/example.mdx", status: "modified", patch,
         }];
@@ -200,6 +236,9 @@ const pr = {
     assert.deepEqual((await run({ changedAfter: {
       ...pr, base: { ...pr.base, sha: "c".repeat(40) },
     } })).map(x => x.kind), []);
+    assert.deepEqual((await run({ changedAfter: {
+      ...pr, base: { ...pr.base, sha: "c".repeat(40) },
+    }, changeOnRead: 3 })).map(x => x.kind), ["comment"]);
     // A contributor cannot spoof ownership by pasting the hidden summary marker.
     assert.deepEqual((await run({ comments: [{
       id: 10, user: { login: "contributor" },
@@ -231,11 +270,20 @@ const pr = {
     const firstBatch = await run({ notes: manyNotes, patch: manyPatch });
     const firstReview = firstBatch.find(x => x.kind === "review");
     assert.equal(firstReview.args.comments.length, 8);
+    const durable = { user: { login: "github-actions[bot]" }, state: "COMMENTED", body: firstReview.args.body };
+    // A deleted inline comment must not reset the lifetime counter. The
+    // accepted batch remains in the submitted review body.
+    assert.equal((await run({ notes: manyNotes, patch: manyPatch,
+      pastReviews: [durable], oldInline: [] })).filter(x => x.kind === "review").length, 0);
+    assert.equal((await run({ notes: manyNotes, patch: manyPatch,
+      pastReviews: [{ ...durable, user: { login: "contributor" } }], oldInline: [] })).find(x => x.kind === "review").args.comments.length, 8);
     const alreadyPublished = firstReview.args.comments.map(comment => ({
       user: { login: "github-actions[bot]" }, body: comment.body,
     }));
     assert.equal((await run({ notes: manyNotes, patch: manyPatch,
       oldInline: alreadyPublished })).filter(x => x.kind === "review").length, 0);
+    assert.equal((await run({ notes: manyNotes, patch: manyPatch,
+      pastReviews: [durable], oldInline: alreadyPublished.slice(0, 2) })).filter(x => x.kind === "review").length, 0);
     const followUp = await run({ notes: manyNotes, patch: manyPatch,
       oldInline: alreadyPublished.slice(0, 2) });
     assert.equal(followUp.find(x => x.kind === "review").args.comments.length, 6);

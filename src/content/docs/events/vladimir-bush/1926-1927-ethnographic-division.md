@@ -12,9 +12,17 @@ places:
 sources:
   - "wikipedia-vladimir-bush.md"
   - "zyuzin-2002-saratov-university.md"
+  - "sgu-vladimir-bush.md"
+  - "spbu-biografika-vladimir-bush.md"
 provenance:
   - source: "zyuzin-2002-saratov-university.md"
     confidence: high
+  - source: "sgu-vladimir-bush.md"
+    locator: "Биография, архивная версия 30.12.2018"
+    confidence: medium
+  - source: "spbu-biografika-vladimir-bush.md"
+    locator: "Общественная деятельность"
+    confidence: medium
 sidebar:
   hidden: true
 ---
