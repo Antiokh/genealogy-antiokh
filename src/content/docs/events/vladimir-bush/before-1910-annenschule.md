@@ -14,12 +14,16 @@ places:
 sources:
   - "wikipedia-vladimir-bush.md"
   - "rnb-vladimir-bush-archive.md"
+  - "sgu-vladimir-bush.md"
 provenance:
   - source: "rnb-vladimir-bush-archive.md"
     locator: "Ф. 117. № 1. Л. 1"
     confidence: high
+  - source: "sgu-vladimir-bush.md"
+    locator: "Биография, архивная версия 30.12.2018"
+    confidence: medium
 sidebar:
   hidden: true
 ---
 
-Начальное образование Буш получил дома, затем учился в мужской гимназии Анненшуле в Санкт-Петербурге.
+Начальное образование Буш получил дома, затем, по биографии СГУ, окончил мужскую гимназию Анненшуле в Санкт-Петербурге с золотой медалью.
