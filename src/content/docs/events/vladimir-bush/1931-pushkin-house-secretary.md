@@ -19,6 +19,7 @@ places:
 sources:
   - "wikipedia-vladimir-bush.md"
   - "oksman-kle-vladimir-bush.md"
+  - "sgu-vladimir-bush.md"
 provenance:
   - source: "wikipedia-vladimir-bush.md"
     locator: "Ленинградский период"
@@ -26,6 +27,9 @@ provenance:
     note: "Раздел статьи помечен Википедией как недостаточно снабжённый ссылками."
   - source: "oksman-kle-vladimir-bush.md"
     locator: "Т. 1, с. 792: Учёный секретарь Пушкинского Дома с 1931 года"
+    confidence: medium
+  - source: "sgu-vladimir-bush.md"
+    locator: "Биография, архивная версия 30.12.2018"
     confidence: medium
 sidebar:
   hidden: true
