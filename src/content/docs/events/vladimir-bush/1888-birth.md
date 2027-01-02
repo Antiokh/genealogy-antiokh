@@ -14,6 +14,8 @@ places:
 sources:
   - "st-anna-1888-birth-vladimir.md"
   - "wikipedia-vladimir-bush.md"
+  - "oksman-kle-vladimir-bush.md"
+  - "sgu-vladimir-bush.md"
 provenance:
   - source: "st-anna-1888-birth-vladimir.md"
     locator: "№ 12, PDF 4/105, 1888 St.Anna.pdf"
@@ -21,6 +23,13 @@ provenance:
   - source: "wikipedia-vladimir-bush.md"
     locator: "Вводная карточка и биография"
     confidence: high
+  - source: "oksman-kle-vladimir-bush.md"
+    locator: "Т. 1, с. 792: Даты и места рождения и смерти"
+    confidence: medium
+  - source: "sgu-vladimir-bush.md"
+    locator: "Биография, архивная версия 30.12.2018"
+    confidence: medium
+    note: "СГУ подтверждает дату, место рождения, происхождение из семьи обрусевших немцев; имён родителей не приводит."
 sidebar:
   hidden: true
 ---
