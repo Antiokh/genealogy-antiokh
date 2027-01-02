@@ -12,9 +12,13 @@ places:
   - "saint-petersburg.md"
 sources:
   - "wikipedia-vladimir-bush.md"
+  - "sgu-vladimir-bush.md"
 provenance:
   - source: "wikipedia-vladimir-bush.md"
     locator: "Петроградский период"
+    confidence: medium
+  - source: "sgu-vladimir-bush.md"
+    locator: "Биография, архивная версия 30.12.2018"
     confidence: medium
 sidebar:
   hidden: true
