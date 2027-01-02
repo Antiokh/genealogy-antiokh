@@ -13,12 +13,16 @@ sources:
   - "wikipedia-vladimir-bush.md"
   - "rnb-vladimir-bush-archive.md"
   - "sgu-vladimir-bush.md"
+  - "spbu-biografika-vladimir-bush.md"
 provenance:
   - source: "rnb-vladimir-bush-archive.md"
     locator: "Ф. 117. № 6. Л. 16"
     confidence: high
   - source: "sgu-vladimir-bush.md"
     locator: "Биография, архивная версия 30.12.2018"
+    confidence: medium
+  - source: "spbu-biografika-vladimir-bush.md"
+    locator: "Общественная деятельность"
     confidence: medium
 sidebar:
   hidden: true

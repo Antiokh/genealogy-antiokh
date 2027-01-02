@@ -12,6 +12,7 @@ places:
 sources:
   - "wikipedia-vladimir-bush.md"
   - "sgu-vladimir-bush.md"
+  - "spbu-biografika-vladimir-bush.md"
 provenance:
   - source: "wikipedia-vladimir-bush.md"
     locator: "Саратовский период"
@@ -20,8 +21,13 @@ provenance:
   - source: "sgu-vladimir-bush.md"
     locator: "Биография, архивная версия 30.12.2018"
     confidence: medium
+  - source: "spbu-biografika-vladimir-bush.md"
+    locator: "Общественная деятельность"
+    confidence: medium
 sidebar:
   hidden: true
 ---
 
 В 1928–1929 годах Буш участвовал в работе комиссии по ликвидации неграмотности и связанного с ней бюллетеня.
+
+Биографика СПбГУ уточняет, что это была краевая комиссия по ликвидации неграмотности и малограмотности.
